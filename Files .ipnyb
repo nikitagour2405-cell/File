@@ -1,0 +1,2618 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "VKQXxivF-hog"
+      },
+      "source": [
+        "# **Fiels, exceptional handling, logging and memory management Questions**"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "MccHAo7v-0DE"
+      },
+      "source": [
+        "1.What is the diffrence between interpreted and compiled language\n",
+        "\n",
+        "- Compiled Languages:\n",
+        "\n",
+        "  - Translation: The entire code is translated into machine code before execution. This translation process is done by a compiler.\n",
+        "  - Execution: The compiled machine code is then executed directly by the computer's processor.\n",
+        "  - Speed: Generally faster execution speed because the code is already translated.\n",
+        "  - Error Detection: Errors are typically detected during the compilation phase (before execution).\n",
+        "   - Platform Dependence: The compiled code is often platform-dependent (requires a specific operating system or architecture).\n",
+        "   - Examples: C, C++, Java (bytecode is compiled).\n",
+        "- Interpreted Languages:\n",
+        "\n",
+        "  - Translation: The code is translated line by line or statement by statement at runtime. This translation is done by an interpreter.\n",
+        "  - Execution: Each line of code is executed immediately after it is translated.\n",
+        "  - Speed: Generally slower execution speed because of the line-by-line translation.\n",
+        "  - Error Detection: Errors are typically detected at runtime as the interpreter encounters them.\n",
+        "  - Platform Independence: Often more platform-independent, as the interpreter handles the translation for the specific platform.\n",
+        "  - Examples: Python, JavaScript, Ruby."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "ab8f0ba8"
+      },
+      "source": [
+        "2.What is exception handling in python?\n",
+        "\n",
+        "Exception handling in Python is a mechanism to deal with errors that occur during the execution of a program. These errors, called exceptions, disrupt the normal flow of the program. Without proper exception handling, a program would terminate abruptly when an exception occurs.\n",
+        "\n",
+        "Python uses `try`, `except`, `else`, and `finally` blocks to handle exceptions:\n",
+        "\n",
+        "*   **`try` block:** The code that might raise an exception is placed inside the `try` block.\n",
+        "*   **`except` block:** If an exception occurs in the  `try` block, the code in the corresponding `except` block is executed. You can specify different `except` blocks to handle specific types of exceptions.\n",
+        "*   **`else` block:** The code in the `else` block is executed if no exception occurs in the `try` block.\n",
+        "*   **`finally` block:** The code in the `finally` block is always executed, regardless of whether an exception occurred or not. It's often used for cleanup operations.\n",
+        "\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "O5arJy7DAzr2"
+      },
+      "source": [
+        "3.What is the purpose of the finally\tblock in exception handling?"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "c1318128"
+      },
+      "source": [
+        "The `finally` block in exception handling is used to define code that will **always** be executed, regardless of whether an exception occurred in the `try` block or not.\n",
+        "\n",
+        "Its primary purpose is to ensure that essential cleanup operations are performed, such as:\n",
+        "\n",
+        "*   Closing files or network connections.\n",
+        "*   Releasing system resources.\n",
+        "*   Performing any actions that must happen before the program exits or proceeds.\n",
+        "\n",
+        "Even if an exception is raised and caught by an `except` block, or if no exception occurs and the `else` block is executed, the code within the `finally` block will still run. This guarantees that critical cleanup tasks are not skipped due to an unexpected error."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "24fd1dea"
+      },
+      "source": [
+        "4.What is logging in python?\n",
+        "\n",
+        "Logging in Python is a way to record events that happen while your program is running. These events can include errors, warnings, informational messages, or debugging details. Logging is very useful for understanding how your program is behaving, especially when things go wrong.\n",
+        "\n",
+        "Instead of using `print()` statements everywhere to debug, logging provides a more structured and flexible approach. The `logging` module in Python is the standard way to do this.\n",
+        "\n",
+        "Here's why logging is beneficial:\n",
+        "\n",
+        "* **Severity Levels:** You can categorize log messages by severity (e.g., DEBUG, INFO, WARNING, ERROR, CRITICAL). This allows you to control which messages are displayed or stored.\n",
+        "* **Output Destinations:** You can direct log messages to different destinations, such as the console, a file, or even a remote server.\n",
+        "* **Formatting:** You can customize the format of log messages to include information like timestamps, the name of the module or function generating the message, and the severity level.\n",
+        "* **Control over Output:** You can easily enable or disable different levels of logging without changing your code.\n",
+        "\n",
+        "In essence, logging helps you keep a record of your program's execution flow and any issues that arise, making it much easier to diagnose and fix problems."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "1f184d41"
+      },
+      "source": [
+        "5. What is the significance of the `__del__` method in Python?\n",
+        "\n",
+        "The `__del__` method, also known as the destructor, is a special method in Python classes. It's called when an object's reference count becomes zero, meaning there are no more references to that object in the program, and it's about to be garbage collected.\n",
+        "\n",
+        "The primary significance of the `__del__` method is to perform cleanup operations when an object is no longer needed. This can include:\n",
+        "\n",
+        "*   Closing files or network connections that were opened by the object.\n",
+        "*   Releasing other external resources held by the object.\n",
+        "*   Performing any necessary finalization before the object's memory is reclaimed.\n",
+        "\n",
+        "However, it's important to note that relying heavily on `__del__` for critical resource management is generally discouraged in Python. The exact timing of garbage collection can be unpredictable, and there's no guarantee that `__del__` will be called in all situations (e.g., if the program terminates abruptly).\n",
+        "\n",
+        "For reliable resource management, it's often better to use context managers (with the `with` statement) or explicit cleanup methods that the user of the object is responsible for calling."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "d9fb5438"
+      },
+      "source": [
+        "6. What is the difference between `import` and `from...import` in Python?\n",
+        "\n",
+        "Both `import` and `from...import` are used to bring modules or parts of modules into your current Python script or session. However, they differ in how they make the imported objects accessible:\n",
+        "\n",
+        "*   **`import module_name`:**\n",
+        "    *   This statement imports the entire module.\n",
+        "    *   To access objects (functions, classes, variables) within the module, you must prefix them with the module name and a dot (`.`).\n",
+        "    *   **Example:**"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "a567fa68",
+        "outputId": "cf3418d3-0646-4dfa-bf52-5b8b192832ab"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "4.0\n"
+          ]
+        }
+      ],
+      "source": [
+        "        from math import sqrt\n",
+        "        print(sqrt(16))"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "21856e82"
+      },
+      "source": [
+        "8. What is the purpose of the `with` statement when handling files in Python?\n",
+        "\n",
+        "The `with` statement in Python is primarily used for resource management, especially when dealing with resources that need to be set up and torn down properly, like files.\n",
+        "\n",
+        "The main purpose of using `with` when handling files is to ensure that the file is **automatically closed** after the block of code within the `with` statement is finished, regardless of whether exceptions occur or not.\n",
+        "\n",
+        "This is important because:\n",
+        "\n",
+        "*   **Resource Release:** Files are system resources. If you open a file and don't close it properly, it can lead to resource leaks, potentially exhausting the system's file handle limit and causing issues for other parts of your program or other applications.\n",
+        "*   **Data Integrity:** For output files, not closing the file might mean that the data you wrote to it is not actually flushed to disk and could be lost.\n",
+        "*   **Simplicity and Readability:** The `with` statement makes the code cleaner and more readable by abstracting away the explicit `close()` call.\n",
+        "\n",
+        "When you use `with open(...) as file_object:`, Python internally ensures that the `file_object.close()` method is called when the `with` block is exited, even if an error occurs within the block. This is achieved through the use of context managers. Files are built-in context managers in Python."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "e8f6865e"
+      },
+      "source": [
+        "7. How can you handle multiple exceptions in Python?\n",
+        "\n",
+        "In Python, you can handle multiple exceptions in several ways using the `try...except` block:\n",
+        "\n",
+        "**a) Multiple `except` blocks:**\n",
+        "\n",
+        "You can use multiple `except` blocks, each handling a specific type of exception. The first `except` block that matches the raised exception will be executed."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "55ba9a4c",
+        "outputId": "4f3c0269-d5cc-4531-e30c-ba7543c76b8f"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "An error occurred: division by zero\n"
+          ]
+        }
+      ],
+      "source": [
+        "try:\n",
+        "    # Code that might raise exceptions\n",
+        "    result = 10 / 0  # Example: ZeroDivisionError\n",
+        "    # result = int(\"abc\") # Example: ValueError\n",
+        "except (ZeroDivisionError, ValueError) as e:\n",
+        "    print(f\"An error occurred: {e}\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8b777bf3",
+        "outputId": "87a54b6f-d5ed-44be-eece-db12a133758b"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "An error occurred: division by zero\n"
+          ]
+        }
+      ],
+      "source": [
+        "try:\n",
+        "    # Code that might raise exceptions\n",
+        "    result = 10 / 0\n",
+        "except Exception as e:\n",
+        "    print(f\"An error occurred: {e}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "J7sVYsu5K0fu"
+      },
+      "source": [
+        "9.What is the purpose of the with statement when handling files in Python?\n",
+        "\n",
+        "The purpose of the with statement when handling files in Python is explained in cell with ID 21856e82. It ensures that the file is automatically closed after the block of code within the with statement is finished, regardless of whether exceptions occur or not."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "51b80828"
+      },
+      "source": [
+        "10. What is the difference between multithreading and multiprocessing?\n",
+        "\n",
+        "Both multithreading and multiprocessing are techniques used to achieve concurrency in Python, allowing different parts of a program to run seemingly simultaneously. However, they differ in how they achieve this and their underlying mechanisms:\n",
+        "\n",
+        "**Multithreading:**\n",
+        "\n",
+        "* **Concept:** Involves creating multiple threads within a single process. Threads share the same memory space.\n",
+        "* **Execution:** Threads are managed by the operating system's scheduler. Due to Python's Global Interpreter Lock (GIL), only one thread can execute Python bytecode at a time in a single process. This means multithreading is often more suitable for I/O-bound tasks (like reading/writing files, network operations) where threads spend time waiting for external resources.\n",
+        "* **Memory:** Threads share the same memory space, which makes communication between them easier but also requires careful synchronization to avoid race conditions.\n",
+        "* **Overhead:** Creating and managing threads is generally lighter weight than processes.\n",
+        "* **Parallelism:** Limited true parallelism for CPU-bound tasks in CPython due to the GIL.\n",
+        "\n",
+        "**Multiprocessing:**\n",
+        "\n",
+        "* **Concept:** Involves creating multiple independent processes. Each process has its own memory space.\n",
+        "* **Execution:** Processes are managed by the operating system. Each process has its own Python interpreter and GIL, allowing for true parallel execution of CPU-bound tasks on multi-core processors.\n",
+        "* **Memory:** Processes have separate memory spaces, which provides isolation but makes communication between them more complex (requiring mechanisms like pipes or queues).\n",
+        "* **Overhead:** Creating and managing processes is generally heavier weight than threads due to the need to allocate separate memory spaces and resources for each process.\n",
+        "* **Parallelism:** Suitable for CPU-bound tasks where you want to utilize multiple CPU cores for true parallelism.\n",
+        "\n",
+        "**In Summary:**\n",
+        "\n",
+        "* Use **multithreading** for I/O-bound tasks where threads spend time waiting.\n",
+        "* Use **multiprocessing** for CPU-bound tasks where you need true parallel execution on multiple cores."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "eaf92b5a"
+      },
+      "source": [
+        "10.What are the advantages of using logging in a program?\n",
+        "\n",
+        "Logging in a program offers several significant advantages:\n",
+        "\n",
+        "*   **Debugging and Troubleshooting:** Logs provide a historical record of your program's execution flow, variable values, and events. This is invaluable for identifying the source of errors, understanding program behavior, and troubleshooting issues, especially in complex applications or production environments.\n",
+        "*   **Monitoring and Analysis:** Logs can be used to monitor the health and performance of your application. By analyzing log data, you can gain insights into user activity, identify bottlenecks, track resource usage, and detect anomalies.\n",
+        "*   **Post-mortem Analysis:** When an error occurs in production, logs are often the only way to understand what happened. They provide the context needed to diagnose the issue without having to reproduce it in a development environment.\n",
+        "*   **Separation of Concerns:** Logging separates debugging and informational output from the core logic of your program. This keeps your code cleaner and more focused.\n",
+        "*   **Configurability:** The Python `logging` module is highly configurable. You can easily control the level of detail logged, where the logs are sent (console, file, network), and the format of the log messages without changing your core code.\n",
+        "*   **Severity Levels:** Using different severity levels (DEBUG, INFO, WARNING, ERROR, CRITICAL) allows you to filter log messages based on their importance. You can choose to see only errors in production or all messages during development.\n",
+        "*   **Structured Information:** Logs can be structured to include important context like timestamps, module names, function names, process IDs, and thread IDs, making it easier to trace the origin of a log message.\n",
+        "*   **Non-Intrusive:** Unlike print statements, logging can be easily turned off or configured to produce less output in production, minimizing performance overhead.\n",
+        "\n",
+        "In summary, logging provides a robust and flexible way to gain visibility into your program's execution, making it easier to develop, debug, monitor, and maintain your applications."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "25db845c"
+      },
+      "source": [
+        "11. What is the memory manegement in python?\n",
+        "\n",
+        "Memory management in Python is handled automatically through a combination of mechanisms, primarily reference counting and a garbage collector. You don't typically need to manually allocate or deallocate memory as you would in languages like C or C++.\n",
+        "\n",
+        "Here's a breakdown of the key concepts:\n",
+        "\n",
+        "*   **Reference Counting:**\n",
+        "    *   Python keeps a count of how many references point to an object in memory.\n",
+        "    *   When an object is created, its reference count is 1.\n",
+        "    *   When a variable or data structure refers to an object, the reference count increases.\n",
+        "    *   When a reference is removed (e.g., a variable goes out of scope, or is assigned to something else), the reference count decreases.\n",
+        "    *   When the reference count of an object drops to zero, it means there are no more references to that object, and its memory can be reclaimed.\n",
+        "\n",
+        "*   **Garbage Collection:**\n",
+        "    *   While reference counting handles most memory management, it can't deal with circular references (where objects refer to each other, but are no longer accessible from the rest of the program).\n",
+        "    *   Python has a cyclic garbage collector that periodically runs to detect and clean up these circular references.\n",
+        "    *   The garbage collector uses an algorithm to find groups of objects that are no longer reachable from the root objects (like the global scope or the call stack) and deallocates their memory.\n",
+        "\n",
+        "**In essence:**\n",
+        "\n",
+        "Python's memory management aims to free up memory occupied by objects that are no longer needed. Reference counting is the primary mechanism, quickly reclaiming memory for objects with no references. The garbage collector acts as a safety net to handle more complex cases like circular references.\n",
+        "\n",
+        "This automatic memory management simplifies programming in Python as you don't have to worry about manual memory allocation and deallocation, which can be a source of bugs in other languages."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "ebcca959"
+      },
+      "source": [
+        "12.What are the basic steps involved in exceptions handling files in python?\n",
+        "\n",
+        "\n",
+        " Handling exceptions when working with files in Python is crucial to prevent your program from crashing if something goes wrong during file operations (e.g., the file doesn't exist, you don't have permission to access it, or there's an error during reading or writing).\n",
+        "\n",
+        "The basic steps involve using a `try...except` block:\n",
+        "\n",
+        "1.  **`try` block:** Place the code that performs file operations (opening, reading, writing, closing) inside the `try` block. This is where potential exceptions might occur.\n",
+        "2.  **`except` block(s):** Include one or more `except` blocks to catch specific types of exceptions that might arise during file handling. Common file-related exceptions include:\n",
+        "    *   `FileNotFoundError`: Raised when you try to open a file that doesn't exist.\n",
+        "    *   `PermissionError`: Raised when you try to access a file without the necessary permissions.\n",
+        "    *   `IOError`: A general exception for input/output operations. (Note: `FileNotFoundError` and `PermissionError` are subclasses of `OSError`, which is a subclass of `IOError`).\n",
+        "    *   `IsADirectoryError`: Raised when you try to open a directory as a file.\n",
+        "3.  **`finally` block (optional but recommended):** Use a `finally` block to ensure that resources, like the file handle, are properly closed, regardless of whether an exception occurred or not. This prevents resource leaks. The `with` statement is a more Pythonic way to handle this, as it automatically takes care of closing the file.\n",
+        "\n",
+        "Here's an example using `try...except` and `finally`:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import drive\n",
+        "drive.mount('/content/drive')"
+      ],
+      "metadata": {
+        "id": "hD1b9feWyWe8"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "6c9afeb7",
+        "outputId": "c91d34f3-f413-439c-8ba9-edb71ad21e8e"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Error: The file was not found.\n",
+            "Error: The file was not found using 'with'.\n"
+          ]
+        }
+      ],
+      "source": [
+        "try:\n",
+        "    file = open(\"my_file.txt\", \"r\")\n",
+        "    content = file.read()\n",
+        "    print(content)\n",
+        "except FileNotFoundError:\n",
+        "    print(\"Error: The file was not found.\")\n",
+        "except PermissionError:\n",
+        "    print(\"Error: You don't have permission to read this file.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"An I/O error occurred: {e}\")\n",
+        "finally:\n",
+        "    # This block will execute even if an exception occurs\n",
+        "    if 'file' in locals() and not file.closed:\n",
+        "        file.close()\n",
+        "        print(\"File closed.\")\n",
+        "\n",
+        "# A more Pythonic way using 'with'\n",
+        "try:\n",
+        "    with open(\"my_file.txt\", \"r\") as file:\n",
+        "        content = file.read()\n",
+        "        print(content)\n",
+        "except FileNotFoundError:\n",
+        "    print(\"Error: The file was not found using 'with'.\")\n",
+        "except PermissionError:\n",
+        "    print(\"Error: You don't have permission to read this file using 'with'.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"An I/O error occurred using 'with': {e}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "ef8e7c12"
+      },
+      "source": [
+        "15. How does Python's garbage collection system work?\n",
+        "\n",
+        "Python's garbage collection system is primarily based on two mechanisms: **reference counting** and a **cyclic garbage collector**.\n",
+        "\n",
+        "*   **Reference Counting (Primary Mechanism):**\n",
+        "    *   Every object in Python has a reference count, which is an integer that tracks the number of references pointing to that object.\n",
+        "    *   When an object is created, its reference count is initialized to 1.\n",
+        "    *   When a new reference is made to an object (e.g., assigning it to another variable, putting it in a list), its reference count is incremented.\n",
+        "    *   When a reference is removed (e.g., a variable goes out of scope, a variable is assigned to `None`, an object is removed from a container), its reference count is decremented.\n",
+        "    *   When an object's reference count drops to zero, it means there are no more references to it, and its memory is immediately deallocated and returned to the system. This is the most common way memory is reclaimed in Python.\n",
+        "\n",
+        "*   **Cyclic Garbage Collector (Handles Circular References):**\n",
+        "    *   Reference counting alone cannot handle circular references. A circular reference occurs when two or more objects refer to each other, but are no longer accessible from the rest of the program. In this case, their reference counts will never drop to zero, even though they are effectively unreachable.\n",
+        "    *   Python's cyclic garbage collector is a separate mechanism that runs periodically to detect and clean up these circular references.\n",
+        "    *   It works by traversing the graph of objects in memory and identifying groups of objects that are unreachable from the root set (objects that are directly accessible, like those in the global scope or on the call stack).\n",
+        "    *   Once a cycle of unreachable objects is detected, the garbage collector deallocates the memory occupied by those objects.\n",
+        "    *   You can manually trigger garbage collection using the `gc` module, but in most cases, it's best to let Python manage it automatically.\n",
+        "\n",
+        "In summary, reference counting quickly reclaims memory for most objects as soon as they are no longer referenced. The cyclic garbage collector acts as a backup to handle the more complex case of circular references, ensuring that memory used by unreachable cycles is also eventually freed."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "ebc95ba9"
+      },
+      "source": [
+        "13.Why is memory manegement important in python?\n",
+        "\n",
+        "\n",
+        "While Python's automatic memory management simplifies development, understanding why it's important is crucial for writing efficient and reliable programs. Here's why memory management matters even in Python:\n",
+        "\n",
+        "*   **Preventing Memory Leaks:** Although Python has a garbage collector, it's still possible to create situations (like certain types of circular references or holding onto references unnecessarily) that can lead to memory not being released, causing your program to consume more and more memory over time. This can eventually lead to performance degradation or even crashes if the system runs out of memory.\n",
+        "*   **Improving Performance:** Efficient memory usage can significantly impact your program's performance. If your program uses excessive memory, it can lead to more frequent garbage collection cycles, increased swapping (moving data between RAM and disk), and slower execution.\n",
+        "*   **Resource Management:** Beyond just memory, objects in Python can hold other system resources like file handles, network connections, or database connections. Proper memory management (and often, explicit resource management using `with` statements or `try...finally`) ensures that these resources are released when they are no longer needed, preventing resource exhaustion.\n",
+        "*   **Scalability:** For large applications or those that handle significant amounts of data, efficient memory management is essential for scalability. Poor memory practices can limit how much data your program can process or how many users it can handle.\n",
+        "*   **Understanding Program Behavior:** Knowing how Python manages memory helps you understand why your program might be behaving in a certain way, especially when dealing with large data structures or long-running processes. It can guide you in optimizing your code and identifying potential issues.\n",
+        "\n",
+        "In summary, while you don't manually manage memory allocation and deallocation in Python, understanding the principles of memory management is vital for writing performant, scalable, and bug-free code. It helps you avoid common pitfalls like memory leaks and ensures that your program uses system resources effectively."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "fecc6111"
+      },
+      "source": [
+        "The `else` block in exception handling is an optional part of the `try...except` statement. Its purpose is to define a block of code that will be executed **only if no exceptions occur** in the preceding `try` block.\n",
+        "\n",
+        "Here's how it works:\n",
+        "\n",
+        "*   If the code inside the `try` block runs without raising any exceptions, the code inside the `else` block is executed.\n",
+        "*   If an exception *is* raised in the `try` block, the `else` block is skipped, and the corresponding `except` block is executed (if one matches the exception type).\n",
+        "\n",
+        "The `else` block is useful for putting code that should only run when the `try` block was successful. This helps to improve the readability of your code by separating the code that might cause an error from the code that depends on the `try` block executing without errors.\n",
+        "\n",
+        "Here's a simple example:"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "fe0408f3"
+      },
+      "source": [
+        "There are several common logging levels in Python's `logging` module, used to categorize the severity or importance of a log message. By setting a logging level, you can control which messages are processed and outputted. The levels, in increasing order of severity, are:\n",
+        "\n",
+        "1.  **`DEBUG`**: Detailed information, typically useful only when diagnosing problems.\n",
+        "2.  **`INFO`**: Confirmation that things are working as expected.\n",
+        "3.  **`WARNING`**: An indication that something unexpected happened, or might happen in the near future (e.g. 'disk space low'). The software is still working as expected.\n",
+        "4.  **`ERROR`**: Due to a more serious problem, the software has not been able to perform some function.\n",
+        "5.  **`CRITICAL`**: A serious error, indicating that the program itself may be unable to continue running.\n",
+        "\n",
+        "When you configure the logging system, you set a minimum logging level. Any log messages with a level equal to or higher than the configured level will be processed, while those with a lower level will be ignored. This allows you to easily filter log output based on the verbosity you need."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "644aca81"
+      },
+      "source": [
+        "Let's look at the difference between `os.fork()` and the `multiprocessing` module in Python:\n",
+        "\n",
+        "**`os.fork()`:**\n",
+        "\n",
+        "*   **Concept:** `os.fork()` is a system call that creates a new process by duplicating the calling process. The new process (the child process) is an almost exact copy of the parent process.\n",
+        "*   **Availability:** `os.fork()` is primarily available on Unix-like systems (Linux, macOS, BSD). It is not available on Windows.\n",
+        "*   **Mechanism:** When `os.fork()` is called, the operating system creates a new process and copies the parent process's memory space, file descriptors, and other resources to the child process. Both the parent and child processes continue execution from the point after the `os.fork()` call. The return value of `os.fork()` is different for the parent and child, allowing you to differentiate between them.\n",
+        "*   **Complexity:** Using `os.fork()` directly can be low-level and requires careful handling of resources, inter-process communication, and synchronization. It can be more complex to manage compared to higher-level abstractions.\n",
+        "\n",
+        "**`multiprocessing` module:**\n",
+        "\n",
+        "*   **Concept:** The `multiprocessing` module is a higher-level, cross-platform library in Python that provides an API for creating and managing processes. It abstracts away the low-level details of process creation and management.\n",
+        "*   **Availability:** The `multiprocessing` module is available on both Unix-like systems and Windows, providing a consistent way to use multiple processes across different operating systems.\n",
+        "*   **Mechanism:** The `multiprocessing` module can use different start methods for creating processes depending on the operating system (`fork`, `spawn`, `forkserver`). It provides high-level constructs like `Process` objects, `Pools`, `Queues`, and `Pipes` for managing processes and facilitating inter-process communication.\n",
+        "*   **Simplicity:** The `multiprocessing` module provides a more convenient and Pythonic way to work with multiple processes compared to using `os.fork()` directly. It handles many of the complexities for you.\n",
+        "\n",
+        "**Key Differences Summarized:**\n",
+        "\n",
+        "| Feature          | `os.fork()`                       | `multiprocessing` module             |\n",
+        "| :--------------- | :-------------------------------- | :----------------------------------- |\n",
+        "| **Level**        | Low-level system call             | Higher-level library/abstraction     |\n",
+        "| **Platform**     | Unix-like systems only            | Cross-platform (Unix, Windows)       |\n",
+        "| **Mechanism**    | Duplicates calling process        | Uses different start methods (`fork`, `spawn`, etc.) |\n",
+        "| **Ease of Use**  | More complex, requires manual handling | Simpler, provides high-level API   |\n",
+        "| **IPC**          | Requires low-level mechanisms     | Provides built-in mechanisms (`Queue`, `Pipe`) |\n",
+        "\n",
+        "In general, for most use cases in Python, it is recommended to use the `multiprocessing` module as it provides a more robust, cross-platform, and easier-to-use way to work with multiple processes compared to using `os.fork()` directly."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "529a7079"
+      },
+      "source": [
+        "It is crucial to close a file after you are finished working with it in Python for several important reasons:\n",
+        "\n",
+        "*   **Resource Management:** Files are system resources. When you open a file, the operating system allocates a file handle to your program. There is a limit to the number of file handles a process can hold. If you don't close files, you can exhaust this limit, preventing your program and potentially other applications from opening new files. This is known as a resource leak.\n",
+        "*   **Data Integrity:** For output files (files opened in write or append mode), data might not be written to disk immediately when you call `write()`. It's often buffered in memory. Closing the file explicitly flushes any buffered data to the physical storage, ensuring that all the data you intended to write is actually saved to the file. If your program terminates unexpectedly before the buffer is flushed, you could lose data.\n",
+        "*   **Preventing Data Corruption:** In some cases, not properly closing a file can leave it in an inconsistent or corrupted state, especially if multiple processes or threads are trying to access it. Closing a file ensures that the operating system finalizes any pending operations and updates the file's metadata correctly.\n",
+        "*   **Releasing Locks:** Opening a file can sometimes place a lock on it, preventing other programs or processes from accessing or modifying it. Closing the file releases this lock, allowing other parts of your system to interact with the file.\n",
+        "*   **Predictable Behavior:** Explicitly closing files makes your program's behavior more predictable and reliable. You know exactly when the resources are being released and the data is being finalized.\n",
+        "\n",
+        "Using the `with` statement when opening files is the recommended Pythonic way to handle file closing, as it automatically ensures that the file's `close()` method is called even if errors occur within the `with` block. This helps prevent resource leaks and ensures data integrity without requiring manual `close()` calls in `finally` blocks."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "11adb995"
+      },
+      "source": [
+        "20. What is the difference between `file.read()` and `file.readline()` in Python?\n",
+        "\n",
+        "Both `file.read()` and `file.readline()` are methods used to read content from a file in Python, but they differ in how much content they read:\n",
+        "\n",
+        "*   **`file.read(size)`:**\n",
+        "    *   Reads the entire content of the file as a single string by default.\n",
+        "    *   If an optional `size` argument is provided, it reads up to `size` bytes from the file.\n",
+        "    *   Subsequent calls to `read()` will continue reading from where the previous call left off.\n",
+        "    *   Returns an empty string (`''`) when the end of the file has been reached.\n",
+        "\n",
+        "*   **`file.readline(size)`:**\n",
+        "    *   Reads a single line from the file, including the newline character (`\\n`) at the end of the line (if it exists).\n",
+        "    *   If an optional `size` argument is provided, it reads at most `size` bytes from the line. However, it will not read more than one line, even if the line is longer than `size`.\n",
+        "    *   Subsequent calls to `readline()` will read the next line in the file.\n",
+        "    *   Returns an empty string (`''`) when the end of the file has been reached.\n",
+        "\n",
+        "In summary, `read()` is used to read the entire file or a specified number of bytes, while `readline()` is used to read one line at a time.\n",
+        "\n",
+        "Here's an example to illustrate the difference:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "2699cf96",
+        "outputId": "c9462e3b-a0a7-47fb-b085-f23511a35e9e"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Using file.read():\n",
+            "This is the first line.\n",
+            "This is the second line.\n",
+            "This is the third line.\n",
+            "\n",
+            "====================\n",
+            "\n",
+            "Using file.readline():\n",
+            "Line 1: This is the first line.\n",
+            "\n",
+            "Line 2: This is the second line.\n",
+            "\n",
+            "Line 3: This is the third line.\n",
+            "Line 4 (End of file): \n"
+          ]
+        }
+      ],
+      "source": [
+        "# Create a dummy file for demonstration\n",
+        "with open(\"my_example_file.txt\", \"w\") as f:\n",
+        "    f.write(\"This is the first line.\\n\")\n",
+        "    f.write(\"This is the second line.\\n\")\n",
+        "    f.write(\"This is the third line.\")\n",
+        "\n",
+        "# Using file.read()\n",
+        "print(\"Using file.read():\")\n",
+        "with open(\"my_example_file.txt\", \"r\") as f:\n",
+        "    content = f.read()\n",
+        "    print(content)\n",
+        "\n",
+        "print(\"\\n\" + \"=\"*20 + \"\\n\")\n",
+        "\n",
+        "# Using file.readline()\n",
+        "print(\"Using file.readline():\")\n",
+        "with open(\"my_example_file.txt\", \"r\") as f:\n",
+        "    line1 = f.readline()\n",
+        "    line2 = f.readline()\n",
+        "    line3 = f.readline()\n",
+        "    line4 = f.readline() # Reads an empty string at the end of the file\n",
+        "\n",
+        "    print(f\"Line 1: {line1}\")\n",
+        "    print(f\"Line 2: {line2}\")\n",
+        "    print(f\"Line 3: {line3}\")\n",
+        "    print(f\"Line 4 (End of file): {line4}\")\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "import os\n",
+        "os.remove(\"my_example_file.txt\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "40759910"
+      },
+      "source": [
+        "21. What is the `logging` module in Python used for?\n",
+        "\n",
+        "The `logging` module in Python is a powerful and flexible library that provides a standard way to record events that occur during the execution of a program. It is used for:\n",
+        "\n",
+        "*   **Tracking Program Execution:** Logging allows you to record messages at various points in your code to understand the flow of execution, variable values, and the state of your program at different times.\n",
+        "*   **Debugging and Troubleshooting:** When errors or unexpected behavior occur, logs provide crucial information to diagnose the problem. Instead of using `print()` statements, which can be difficult to manage and remove, logging provides a structured way to output debugging information that can be easily controlled.\n",
+        "*   **Monitoring and Alerting:** In production environments, logs are essential for monitoring the health and performance of applications. You can configure logging to send alerts when critical errors occur or to collect data for analysis of program usage and performance.\n",
+        "*   **Auditing:** Logging can be used to create an audit trail of significant events in your application, such as user actions, system changes, or security-related events.\n",
+        "*   **Separation of Concerns:** Logging separates the process of generating informational or error messages from the core logic of your program. This makes your code cleaner and more maintainable.\n",
+        "*   **Configurability:** The `logging` module is highly configurable, allowing you to control the severity level of messages that are recorded, the output destination (console, file, network), the format of the log messages, and much more. This allows you to tailor logging to the specific needs of your application and environment.\n",
+        "\n",
+        "In summary, the `logging` module is a fundamental tool for any serious Python development, providing a standardized and efficient way to gain visibility into your program's behavior, diagnose issues, and monitor its performance."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "9240fc17"
+      },
+      "source": [
+        "22. What is the `os` module in Python used for in file handling?\n",
+        "\n",
+        "The `os` module in Python provides a way to interact with the operating system, including functions for working with the file system. While Python's built-in `open()` function is used for the basic operations of opening, reading, writing, and closing files, the `os` module offers a wider range of functionalities for managing files and directories at a higher level.\n",
+        "\n",
+        "Here are some common uses of the `os` module in file handling:\n",
+        "\n",
+        "*   **Checking for existence:** `os.path.exists(path)` to check if a file or directory exists.\n",
+        "*   **Getting file information:** `os.stat(path)` to get status of a file or a file descriptor.\n",
+        "*   **Renaming files or directories:** `os.rename(src, dst)` to rename a file or directory.\n",
+        "*   **Removing files or directories:** `os.remove(path)` or `os.unlink(path)` to remove a file, and `os.rmdir(path)` to remove an empty directory.\n",
+        "*   **Changing directories:** `os.chdir(path)` to change the current working directory.\n",
+        "*   **Listing directory contents:** `os.listdir(path)` to get a list of entries in a directory.\n",
+        "*   **Creating directories:** `os.mkdir(path)` to create a directory, and `os.makedirs(path)` to create directories recursively.\n",
+        "*   **Joining paths:** `os.path.join(path, *paths)` to join path components intelligently.\n",
+        "*   **Getting the current working directory:** `os.getcwd()` to get the current working directory.\n",
+        "\n",
+        "While you can perform basic file I/O with just the built-in functions, the `os` module is essential for tasks that involve interacting with the file system beyond simple reading and writing.\n",
+        "\n",
+        "Here's a brief example demonstrating some `os` module functions for file handling:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "18589a6e",
+        "outputId": "a54b9400-cfec-47ea-acc7-dccb70a18a93"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Directory 'my_directory' created.\n",
+            "File 'my_directory/my_os_file.txt' created.\n",
+            "File 'my_directory/my_os_file.txt' exists.\n",
+            "File size: 38 bytes\n",
+            "Contents of 'my_directory': ['my_os_file.txt']\n",
+            "File renamed to 'my_directory/my_renamed_os_file.txt'.\n",
+            "File 'my_directory/my_renamed_os_file.txt' removed.\n",
+            "Directory 'my_directory' removed.\n"
+          ]
+        }
+      ],
+      "source": [
+        "import os\n",
+        "\n",
+        "# Create a dummy directory\n",
+        "if not os.path.exists(\"my_directory\"):\n",
+        "    os.mkdir(\"my_directory\")\n",
+        "    print(\"Directory 'my_directory' created.\")\n",
+        "\n",
+        "# Create a dummy file inside the directory\n",
+        "file_path = os.path.join(\"my_directory\", \"my_os_file.txt\")\n",
+        "with open(file_path, \"w\") as f:\n",
+        "    f.write(\"This is a test file for the os module.\")\n",
+        "    print(f\"File '{file_path}' created.\")\n",
+        "\n",
+        "# Check if the file exists\n",
+        "if os.path.exists(file_path):\n",
+        "    print(f\"File '{file_path}' exists.\")\n",
+        "\n",
+        "# Get information about the file\n",
+        "file_info = os.stat(file_path)\n",
+        "print(f\"File size: {file_info.st_size} bytes\")\n",
+        "\n",
+        "# List contents of the directory\n",
+        "print(\"Contents of 'my_directory':\", os.listdir(\"my_directory\"))\n",
+        "\n",
+        "# Rename the file\n",
+        "new_file_path = os.path.join(\"my_directory\", \"my_renamed_os_file.txt\")\n",
+        "os.rename(file_path, new_file_path)\n",
+        "print(f\"File renamed to '{new_file_path}'.\")\n",
+        "\n",
+        "# Remove the renamed file\n",
+        "os.remove(new_file_path)\n",
+        "print(f\"File '{new_file_path}' removed.\")\n",
+        "\n",
+        "# Remove the directory (it must be empty)\n",
+        "os.rmdir(\"my_directory\")\n",
+        "print(\"Directory 'my_directory' removed.\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "633fe1e1"
+      },
+      "source": [
+        "23. What are the challenges associated with memory management in Python?\n",
+        "\n",
+        "While Python's automatic memory management simplifies development significantly, it's not without its challenges. Here are some of the common challenges:\n",
+        "\n",
+        "*   **Memory Leaks:** Although Python has a garbage collector, memory leaks can still occur, particularly with complex data structures and circular references that the cyclic garbage collector might not immediately detect or handle efficiently. Holding onto unnecessary references for long periods can also prevent objects from being garbage collected.\n",
+        "*   **Unpredictable Garbage Collection Timing:** The exact timing of when the garbage collector runs is not strictly deterministic. This can make it difficult to predict when memory will be reclaimed, which can be an issue in applications with strict memory constraints or real-time requirements.\n",
+        "*   **High Memory Usage:** For certain types of applications, especially those dealing with large datasets or long-running processes, Python's memory usage can be higher compared to languages where memory is managed manually. This is partly due to the overhead of storing reference counts and the design of some built-in data structures.\n",
+        "*   **Impact of the Global Interpreter Lock (GIL):** While not directly a memory management issue, the GIL can indirectly affect memory usage and performance in multithreaded applications. Since only one thread can execute Python bytecode at a time, threads might hold onto resources (including memory) for longer than necessary while waiting for the GIL.\n",
+        "*   **Difficulty in Debugging Memory Issues:** Debugging memory-related issues in Python can sometimes be challenging because you don't have direct control over memory allocation and deallocation. Tools and techniques for identifying memory leaks or excessive memory usage require understanding Python's internal memory management mechanisms.\n",
+        "*   **Serialization Overhead:** When serializing and deserializing complex Python objects (e.g., using `pickle`), there can be significant memory overhead as objects are copied and transformed.\n",
+        "*   **C Extensions and Memory Management:** When using C extensions that interact with Python objects, developers must be careful to manage reference counts correctly to avoid memory leaks or crashes.\n",
+        "\n",
+        "Despite these challenges, Python's memory management is generally very effective for most applications. Understanding these potential issues helps developers write more efficient and robust Python code, especially when dealing with performance-critical or memory-intensive tasks."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "9293dd69"
+      },
+      "source": [
+        "24. How do you raise an exception manually in Python?\n",
+        "\n",
+        "You can raise an exception manually in Python using the `raise` keyword. This is useful when you encounter a situation in your code that you consider an error, even if Python doesn't automatically raise an exception. You can raise built-in exceptions or custom exceptions that you define.\n",
+        "\n",
+        "The basic syntax is:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8f4711dc",
+        "outputId": "b494c022-442a-4900-98ed-9f2825165fde"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Caught an exception: Input must be a positive number\n",
+            "10\n"
+          ]
+        }
+      ],
+      "source": [
+        "def check_positive(number):\n",
+        "    if number < 0:\n",
+        "        raise ValueError(\"Input must be a positive number\")\n",
+        "    return number\n",
+        "\n",
+        "try:\n",
+        "    result = check_positive(-5)\n",
+        "    print(result)\n",
+        "except ValueError as e:\n",
+        "    print(f\"Caught an exception: {e}\")\n",
+        "\n",
+        "try:\n",
+        "    result = check_positive(10)\n",
+        "    print(result)\n",
+        "except ValueError as e:\n",
+        "    print(f\"Caught an exception: {e}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "e1f1d661"
+      },
+      "source": [
+        "You can also raise an exception without specifying the exception type, which will re-raise the last exception that occurred:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "5baa2622",
+        "outputId": "2771d41d-e6e1-44db-e499-cfd861b0e80c"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Caught a TypeError, re-raising...\n",
+            "Caught the re-raised exception: unsupported operand type(s) for /: 'int' and 'str'\n"
+          ]
+        }
+      ],
+      "source": [
+        "def process_data(data):\n",
+        "    try:\n",
+        "        # Some operation that might raise an exception\n",
+        "        result = 10 / data\n",
+        "        print(f\"Result: {result}\")\n",
+        "    except TypeError:\n",
+        "        print(\"Caught a TypeError, re-raising...\")\n",
+        "        raise # Re-raises the last exception\n",
+        "\n",
+        "try:\n",
+        "    process_data(\"abc\")\n",
+        "except TypeError as e:\n",
+        "    print(f\"Caught the re-raised exception: {e}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "8ead6cb9"
+      },
+      "source": [
+        "Raising exceptions manually allows you to control the flow of your program when unexpected or invalid conditions are met, making your code more robust and providing clearer error reporting."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "aSqXBZqReqQh"
+      },
+      "source": [
+        "# **practical questions**"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "4cdbc609"
+      },
+      "source": [
+        "To open a file for writing in Python and write a string to it, you can use the built-in `open()` function with the mode set to `'w'` (write mode). If the file already exists, opening it in write mode will truncate (empty) the file before writing. If the file does not exist, it will be created.\n",
+        "\n",
+        "It is highly recommended to use the `with` statement when handling files, as it ensures the file is automatically closed even if errors occur."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "7ece8b6d",
+        "outputId": "6801a371-0529-448e-a2c8-370a19b1ed0a"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Successfully wrote to my_writing_example.txt\n",
+            "\n",
+            "Content of the file:\n",
+            "Hello, this is a string written to the file.\n",
+            "\n",
+            "Cleaned up my_writing_example.txt\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Open a file in write mode ('w') using a with statement\n",
+        "try:\n",
+        "    with open(\"my_writing_example.txt\", \"w\") as file:\n",
+        "        # Write a string to the file\n",
+        "        file.write(\"Hello, this is a string written to the file.\")\n",
+        "    print(\"Successfully wrote to my_writing_example.txt\")\n",
+        "\n",
+        "except IOError as e:\n",
+        "    print(f\"An error occurred while writing to the file: {e}\")\n",
+        "\n",
+        "# You can optionally read the file to verify the content\n",
+        "try:\n",
+        "    with open(\"my_writing_example.txt\", \"r\") as file:\n",
+        "        content = file.read()\n",
+        "        print(\"\\nContent of the file:\")\n",
+        "        print(content)\n",
+        "except FileNotFoundError:\n",
+        "    print(\"\\nError: The file was not found after writing.\")\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "import os\n",
+        "if os.path.exists(\"my_writing_example.txt\"):\n",
+        "    os.remove(\"my_writing_example.txt\")\n",
+        "    print(\"\\nCleaned up my_writing_example.txt\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "8f4628d5"
+      },
+      "source": [
+        "2. Write a Python program to read the contents of a file and print each line.\n",
+        "\n",
+        "To read the contents of a file line by line and print each line in Python, you can open the file in read mode (`'r'`) and iterate over the file object. Each iteration will yield a single line from the file. Using a `with` statement is recommended to ensure the file is automatically closed."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "4e962728",
+        "outputId": "08f36fce-926d-406b-ab9b-76cac6ade260"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Dummy file 'my_reading_example.txt' created for reading.\n",
+            "\n",
+            "Reading file line by line:\n",
+            "This is the first line.\n",
+            "This is the second line.\n",
+            "This is the third line.\n",
+            "\n",
+            "Cleaned up my_reading_example.txt\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Create a dummy file for demonstration\n",
+        "try:\n",
+        "    with open(\"my_reading_example.txt\", \"w\") as f:\n",
+        "        f.write(\"This is the first line.\\n\")\n",
+        "        f.write(\"This is the second line.\\n\")\n",
+        "        f.write(\"This is the third line.\")\n",
+        "    print(\"Dummy file 'my_reading_example.txt' created for reading.\")\n",
+        "\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy file: {e}\")\n",
+        "\n",
+        "# Read the file line by line and print each line\n",
+        "try:\n",
+        "    with open(\"my_reading_example.txt\", \"r\") as file:\n",
+        "        print(\"\\nReading file line by line:\")\n",
+        "        for line in file:\n",
+        "            print(line, end='') # Use end='' to avoid extra newlines\n",
+        "\n",
+        "except FileNotFoundError:\n",
+        "    print(\"\\nError: The file 'my_reading_example.txt' was not found.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"\\nAn I/O error occurred while reading the file: {e}\")\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "import os\n",
+        "if os.path.exists(\"my_reading_example.txt\"):\n",
+        "    os.remove(\"my_reading_example.txt\")\n",
+        "    print(\"\\n\\nCleaned up my_reading_example.txt\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "63ae9fe5"
+      },
+      "source": [
+        "3. How would you handle a case where the file does not exist while trying to open it for reading?\n",
+        "\n",
+        "To handle the scenario where a file does not exist when you try to open it for reading in Python, you should use a `try...except` block to catch the `FileNotFoundError`. This exception is specifically raised when the file you are trying to access cannot be found.\n",
+        "\n",
+        "Here's how you can handle this:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "d7ca70bd",
+        "outputId": "0bfaebc0-fbcf-46a2-a606-0b9f51ba7bfd"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Error: The file was not found.\n"
+          ]
+        }
+      ],
+      "source": [
+        "try:\n",
+        "    # Attempt to open a file that might not exist\n",
+        "    with open(\"non_existent_file.txt\", \"r\") as file:\n",
+        "        content = file.read()\n",
+        "        print(\"File content:\")\n",
+        "        print(content)\n",
+        "except FileNotFoundError:\n",
+        "    # This block is executed if the FileNotFoundError occurs\n",
+        "    print(\"Error: The file was not found.\")\n",
+        "except Exception as e:\n",
+        "    # This is a more general exception handler for other potential errors\n",
+        "    print(f\"An unexpected error occurred: {e}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "c36cfcd1"
+      },
+      "source": [
+        "**Step 2: Read from the source file**\n",
+        "\n",
+        "Now, we will read the content from the source file we just created. We'll store this content in a variable so we can write it to the destination file later."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "c78c42f4",
+        "outputId": "c1cc486c-170b-4952-f548-703ab7438e0d"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Dummy source file 'source_file.txt' created.\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Create a dummy source file\n",
+        "source_filename = \"source_file.txt\"\n",
+        "try:\n",
+        "    with open(source_filename, \"w\") as f:\n",
+        "        f.write(\"This is the content of the source file.\\n\")\n",
+        "        f.write(\"It has multiple lines.\\n\")\n",
+        "        f.write(\"We will copy this to another file.\")\n",
+        "    print(f\"Dummy source file '{source_filename}' created.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating source file: {e}\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "429bbed3",
+        "outputId": "0b6941bb-0c3b-42e6-c2b4-b869d191f304"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Successfully read content from 'source_file.txt'.\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Read from the source file\n",
+        "source_filename = \"source_file.txt\"\n",
+        "try:\n",
+        "    with open(source_filename, \"r\") as source_file:\n",
+        "        file_content = source_file.read()\n",
+        "    print(f\"Successfully read content from '{source_filename}'.\")\n",
+        "except FileNotFoundError:\n",
+        "    print(f\"Error: Source file '{source_filename}' not found.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"An I/O error occurred while reading '{source_filename}': {e}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "56e146bc"
+      },
+      "source": [
+        "**Step 3: Write to a destination file**\n",
+        "\n",
+        "Now we will write the content that was read from the source file into a new destination file."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "72210a16",
+        "outputId": "295498f9-8be2-4e47-8ef0-a1c331e679f7"
+      },
+      "outputs": [
+        {
+          "name": "stderr",
+          "output_type": "stream",
+          "text": [
+            "WARNING:root:This is a warning message.\n",
+            "ERROR:root:This is an error message.\n",
+            "CRITICAL:root:This is a critical message.\n",
+            "WARNING:file_logger:This warning message WILL be in the file.\n",
+            "ERROR:file_logger:This error message WILL be in the file.\n",
+            "CRITICAL:file_logger:This critical message WILL be in the file.\n"
+          ]
+        },
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Logging messages at different levels:\n",
+            "\n",
+            "Configuring logging to a file with level WARNING:\n",
+            "\n",
+            "Checking log file 'app.log':\n",
+            "2025-10-15 16:44:08,405 - file_logger - WARNING - This warning message WILL be in the file.\n",
+            "2025-10-15 16:44:08,407 - file_logger - ERROR - This error message WILL be in the file.\n",
+            "2025-10-15 16:44:08,408 - file_logger - CRITICAL - This critical message WILL be in the file.\n",
+            "\n",
+            "\n",
+            "Cleaned up log file: app.log\n"
+          ]
+        }
+      ],
+      "source": [
+        "import logging\n",
+        "import os\n",
+        "\n",
+        "# Configure logging to output to the console (default)\n",
+        "# Set the level to DEBUG to see all messages\n",
+        "logging.basicConfig(level=logging.DEBUG,\n",
+        "                    format='%(asctime)s - %(levelname)s - %(message)s')\n",
+        "\n",
+        "print(\"Logging messages at different levels:\")\n",
+        "\n",
+        "# Log messages at different levels\n",
+        "logging.debug(\"This is a debug message.\")\n",
+        "logging.info(\"This is an info message.\")\n",
+        "logging.warning(\"This is a warning message.\")\n",
+        "logging.error(\"This is an error message.\")\n",
+        "logging.critical(\"This is a critical message.\")\n",
+        "\n",
+        "# Example: Configure logging to a file and set a higher level\n",
+        "print(\"\\nConfiguring logging to a file with level WARNING:\")\n",
+        "log_filename = \"app.log\"\n",
+        "# Create a new logger instance to avoid interfering with the root logger\n",
+        "file_logger = logging.getLogger('file_logger')\n",
+        "file_logger.setLevel(logging.WARNING) # Set minimum level to WARNING\n",
+        "\n",
+        "# Create a file handler\n",
+        "file_handler = logging.FileHandler(log_filename)\n",
+        "file_handler.setLevel(logging.WARNING) # Ensure handler also processes WARNING and above\n",
+        "\n",
+        "# Create a formatter and add it to the handler\n",
+        "formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')\n",
+        "file_handler.setFormatter(formatter)\n",
+        "\n",
+        "# Add the handler to the logger\n",
+        "file_logger.addHandler(file_handler)\n",
+        "\n",
+        "# Log messages using the file logger\n",
+        "file_logger.debug(\"This debug message will NOT be in the file.\")\n",
+        "file_logger.info(\"This info message will NOT be in the file.\")\n",
+        "file_logger.warning(\"This warning message WILL be in the file.\")\n",
+        "file_logger.error(\"This error message WILL be in the file.\")\n",
+        "file_logger.critical(\"This critical message WILL be in the file.\")\n",
+        "\n",
+        "# You can optionally read the log file to see the messages\n",
+        "print(f\"\\nChecking log file '{log_filename}':\")\n",
+        "try:\n",
+        "    with open(log_filename, \"r\") as f:\n",
+        "        log_content = f.read()\n",
+        "        print(log_content)\n",
+        "except FileNotFoundError:\n",
+        "    print(f\"Log file '{log_filename}' not found.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error reading log file: {e}\")\n",
+        "\n",
+        "# Clean up the log file\n",
+        "if os.path.exists(log_filename):\n",
+        "    os.remove(log_filename)\n",
+        "    print(f\"\\nCleaned up log file: {log_filename}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "4d53e390"
+      },
+      "source": [
+        "6. Write a Python program that logs an error message to a log file when a division by zero exception occurs.\n",
+        "\n",
+        "This program demonstrates how to use the `logging` module to log an error message to a file named `error.log` when a `ZeroDivisionError` occurs during a division operation.\n",
+        "\n",
+        "Here's how it works:\n",
+        "\n",
+        "1.  **Configure Logging:** We configure the `logging` module to output messages to a file named `error.log`. We set the logging level to `ERROR` so that only error messages and above are recorded.\n",
+        "2.  **Define a Function:** We define a function `divide(a, b)` that performs division.\n",
+        "3.  **Use `try...except`:** Inside the `divide` function, we use a `try...except ZeroDivisionError` block to handle the potential division by zero.\n",
+        "4.  **Log the Error:** If a `ZeroDivisionError` occurs, we use `logging.error()` to log an error message to the configured log file. The message includes information about the error.\n",
+        "5.  **Perform Division:** We call the `divide` function with inputs that will cause a division by zero."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "63b7e671",
+        "outputId": "23607418-f82d-426b-b5eb-c24ea1c8d4cd"
+      },
+      "outputs": [
+        {
+          "name": "stderr",
+          "output_type": "stream",
+          "text": [
+            "ERROR:root:Error: Attempted to divide 10 by zero.\n"
+          ]
+        },
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Attempting division by zero...\n",
+            "Error: Attempted to divide 10 by zero.\n",
+            "\n",
+            "Attempting successful division...\n",
+            "Result of division: 5.0\n",
+            "\n",
+            "Checking log file 'error.log':\n",
+            "Log file 'error.log' not found.\n"
+          ]
+        }
+      ],
+      "source": [
+        "import logging\n",
+        "import os\n",
+        "\n",
+        "# Configure logging to write to a file\n",
+        "log_filename = \"error.log\"\n",
+        "logging.basicConfig(filename=log_filename, level=logging.ERROR,\n",
+        "                    format='%(asctime)s - %(levelname)s - %(message)s')\n",
+        "\n",
+        "def divide(a, b):\n",
+        "    try:\n",
+        "        result = a / b\n",
+        "        print(f\"Result of division: {result}\")\n",
+        "        return result\n",
+        "    except ZeroDivisionError:\n",
+        "        error_message = f\"Error: Attempted to divide {a} by zero.\"\n",
+        "        logging.error(error_message)\n",
+        "        print(error_message)\n",
+        "        return None\n",
+        "\n",
+        "# Example usage that causes a division by zero\n",
+        "print(\"Attempting division by zero...\")\n",
+        "divide(10, 0)\n",
+        "\n",
+        "# Example of a successful division (will not be logged at ERROR level)\n",
+        "print(\"\\nAttempting successful division...\")\n",
+        "divide(10, 2)\n",
+        "\n",
+        "# You can optionally read the log file to see the error message\n",
+        "print(f\"\\nChecking log file '{log_filename}':\")\n",
+        "try:\n",
+        "    with open(log_filename, \"r\") as f:\n",
+        "        log_content = f.read()\n",
+        "        print(log_content)\n",
+        "except FileNotFoundError:\n",
+        "    print(f\"Log file '{log_filename}' not found.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error reading log file: {e}\")\n",
+        "\n",
+        "# Clean up the log file\n",
+        "if os.path.exists(log_filename):\n",
+        "    os.remove(log_filename)\n",
+        "    print(f\"\\nCleaned up log file: {log_filename}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "fca7d264"
+      },
+      "source": [
+        "5. How would you catch and handle divisions by zero error in Python?\n",
+        "\n",
+        "To catch and handle a division by zero error in Python, you can use a `try...except` block and specifically catch the `ZeroDivisionError`. This exception is specifically raised when you attempt to divide a number by zero.\n",
+        "\n",
+        "Here's how you can handle this:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "7818100e",
+        "outputId": "61d05d80-8047-4705-ded6-fb0c51a4f627"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Error: Cannot divide by zero.\n",
+            "The result of the division is: 5.0\n",
+            "Error: Invalid input types for division.\n"
+          ]
+        }
+      ],
+      "source": [
+        "def safe_division(numerator, denominator):\n",
+        "    try:\n",
+        "        result = numerator / denominator\n",
+        "        print(f\"The result of the division is: {result}\")\n",
+        "        return result\n",
+        "    except ZeroDivisionError:\n",
+        "        print(\"Error: Cannot divide by zero.\")\n",
+        "        return None\n",
+        "    except TypeError:\n",
+        "        print(\"Error: Invalid input types for division.\")\n",
+        "        return None\n",
+        "    except Exception as e:\n",
+        "        print(f\"An unexpected error occurred: {e}\")\n",
+        "        return None\n",
+        "\n",
+        "# Example of division by zero\n",
+        "safe_division(10, 0)\n",
+        "\n",
+        "# Example of successful division\n",
+        "safe_division(10, 2)\n",
+        "\n",
+        "# Example of another potential error (TypeError)\n",
+        "safe_division(10, \"a\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "c85a7871",
+        "outputId": "b54fbbf6-ddde-4687-a473-d25bb0f62e16"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Successfully wrote content to 'destination_file.txt'.\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Write to a destination file\n",
+        "destination_filename = \"destination_file.txt\"\n",
+        "try:\n",
+        "    with open(destination_filename, \"w\") as destination_file:\n",
+        "        destination_file.write(file_content)\n",
+        "    print(f\"Successfully wrote content to '{destination_filename}'.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"An I/O error occurred while writing to '{destination_filename}': {e}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "fe346c26"
+      },
+      "source": [
+        "7. How do you log information at different levels (info, error, warning) in Python using the `logging` module?\n",
+        "\n",
+        "The `logging` module provides different functions to log messages at various severity levels. You can use these functions to categorize your log messages and control which messages are outputted based on the configured logging level.\n",
+        "\n",
+        "Here are the common logging levels and their corresponding functions:\n",
+        "\n",
+        "*   `logging.debug(message)`: For detailed debugging information.\n",
+        "*   `logging.info(message)`: For general informational messages about the program's progress.\n",
+        "*   `logging.warning(message)`: For warnings about potential issues that don't prevent the program from running.\n",
+        "*   `logging.error(message)`: For errors that occur but the program can still recover from.\n",
+        "*   `logging.critical(message)`: For serious errors that may cause the program to terminate.\n",
+        "\n",
+        "When you configure the logging system using `logging.basicConfig()` or by creating handlers and formatters, you set a minimum logging level. Only messages with a level equal to or higher than the configured level will be processed.\n",
+        "\n",
+        "Here's an example demonstrating how to log messages at different levels:"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "224e2825"
+      },
+      "source": [
+        "8. Write a program to handle a file opening error using exception handling.\n",
+        "\n",
+        "This program demonstrates how to use a `try...except` block to handle potential errors that can occur when trying to open a file, such as the file not existing (`FileNotFoundError`) or permission issues (`PermissionError`)."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "596db426",
+        "outputId": "a36dfeaa-7e36-44cc-9020-d65fb0c14bb7"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Error: The file was not found.\n"
+          ]
+        }
+      ],
+      "source": [
+        "try:\n",
+        "    # Attempt to open a file that might not exist or have permission issues\n",
+        "    with open(\"non_existent_or_restricted_file.txt\", \"r\") as file:\n",
+        "        content = file.read()\n",
+        "        print(\"File content:\")\n",
+        "        print(content)\n",
+        "except FileNotFoundError:\n",
+        "    print(\"Error: The file was not found.\")\n",
+        "except PermissionError:\n",
+        "    print(\"Error: You don't have permission to open this file.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"An I/O error occurred while opening the file: {e}\")\n",
+        "except Exception as e:\n",
+        "    print(f\"An unexpected error occurred: {e}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "9a7d8a98"
+      },
+      "source": [
+        "10. How can you append data to an existing file in Python?\n",
+        "\n",
+        "To append data to an existing file in Python, you open the file in append mode (`'a'`) using the built-in `open()` function. When a file is opened in append mode, new data is written to the end of the file without erasing its existing content. If the file does not exist, it will be created.\n",
+        "\n",
+        "Using the `with` statement is recommended to ensure the file is automatically closed."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "6e55e3cd",
+        "outputId": "7dd1fcd3-4205-4a40-83fc-278813c2fa6e"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Dummy file 'my_append_example.txt' created with initial content.\n",
+            "\n",
+            "Successfully appended data to 'my_append_example.txt'.\n",
+            "\n",
+            "Content of the file after appending:\n",
+            "This is the original content.\n",
+            "This is the appended content.\n",
+            "This is another line of appended content.\n",
+            "\n",
+            "Cleaned up dummy file: my_append_example.txt\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Create a dummy file with initial content\n",
+        "file_to_append = \"my_append_example.txt\"\n",
+        "try:\n",
+        "    with open(file_to_append, \"w\") as f:\n",
+        "        f.write(\"This is the original content.\\n\")\n",
+        "    print(f\"Dummy file '{file_to_append}' created with initial content.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy file: {e}\")\n",
+        "\n",
+        "# Append data to the existing file\n",
+        "try:\n",
+        "    with open(file_to_append, \"a\") as file:\n",
+        "        file.write(\"This is the appended content.\\n\")\n",
+        "        file.write(\"This is another line of appended content.\")\n",
+        "    print(f\"\\nSuccessfully appended data to '{file_to_append}'.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"An error occurred while appending to the file: {e}\")\n",
+        "\n",
+        "# Read the file to verify the content\n",
+        "try:\n",
+        "    with open(file_to_append, \"r\") as file:\n",
+        "        content = file.read()\n",
+        "        print(\"\\nContent of the file after appending:\")\n",
+        "        print(content)\n",
+        "except FileNotFoundError:\n",
+        "    print(f\"\\nError: The file '{file_to_append}' was not found after appending.\")\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "import os\n",
+        "if os.path.exists(file_to_append):\n",
+        "    os.remove(file_to_append)\n",
+        "    print(f\"\\nCleaned up dummy file: {file_to_append}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "dad75835"
+      },
+      "source": [
+        "9. How can you read a file line by line and store its content in a list in Python?\n",
+        "\n",
+        "To read a file line by line and store each line in a list, you can open the file in read mode (`'r'`) and then use a loop to iterate over the file object. Inside the loop, you can append each line to a list. The `readlines()` method also reads all lines into a list. Using a `with` statement is recommended for proper file handling."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "f07697e1",
+        "outputId": "a46cc0a6-144f-4109-aa61-b2ed91dffcd8"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Dummy file 'my_list_read_example.txt' created for reading.\n",
+            "\n",
+            "Reading file line by line and storing in a list (using loop):\n",
+            "Content of the list: ['Line 1: Apple', 'Line 2: Banana', 'Line 3: Cherry']\n",
+            "\n",
+            "====================\n",
+            "\n",
+            "Reading file into a list using readlines():\n",
+            "Content of the list: ['Line 1: Apple', 'Line 2: Banana', 'Line 3: Cherry']\n",
+            "\n",
+            "Cleaned up my_list_read_example.txt\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Create a dummy file for demonstration\n",
+        "try:\n",
+        "    with open(\"my_list_read_example.txt\", \"w\") as f:\n",
+        "        f.write(\"Line 1: Apple\\n\")\n",
+        "        f.write(\"Line 2: Banana\\n\")\n",
+        "        f.write(\"Line 3: Cherry\")\n",
+        "    print(\"Dummy file 'my_list_read_example.txt' created for reading.\")\n",
+        "\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy file: {e}\")\n",
+        "\n",
+        "# Method 1: Using a loop\n",
+        "print(\"\\nReading file line by line and storing in a list (using loop):\")\n",
+        "lines_list_loop = []\n",
+        "try:\n",
+        "    with open(\"my_list_read_example.txt\", \"r\") as file:\n",
+        "        for line in file:\n",
+        "            lines_list_loop.append(line.strip()) # .strip() removes leading/trailing whitespace, including newline\n",
+        "    print(\"Content of the list:\", lines_list_loop)\n",
+        "\n",
+        "except FileNotFoundError:\n",
+        "    print(\"\\nError: The file 'my_list_read_example.txt' was not found.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"\\nAn I/O error occurred while reading the file: {e}\")\n",
+        "\n",
+        "print(\"\\n\" + \"=\"*20 + \"\\n\")\n",
+        "\n",
+        "# Method 2: Using readlines()\n",
+        "print(\"Reading file into a list using readlines():\")\n",
+        "lines_list_readlines = []\n",
+        "try:\n",
+        "    with open(\"my_list_read_example.txt\", \"r\") as file:\n",
+        "        lines_list_readlines = file.readlines()\n",
+        "    # Optional: Process lines to remove newlines if needed\n",
+        "    lines_list_readlines = [line.strip() for line in lines_list_readlines]\n",
+        "    print(\"Content of the list:\", lines_list_readlines)\n",
+        "\n",
+        "except FileNotFoundError:\n",
+        "    print(\"\\nError: The file 'my_list_read_example.txt' was not found.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"\\nAn I/O error occurred while reading the file: {e}\")\n",
+        "\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "import os\n",
+        "if os.path.exists(\"my_list_read_example.txt\"):\n",
+        "    os.remove(\"my_list_read_example.txt\")\n",
+        "    print(\"\\nCleaned up my_list_read_example.txt\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "5d1923e8"
+      },
+      "source": [
+        "11. Write a Python program that uses a `try...except` block to handle an error when attempting to access a dictionary key that doesn't exist.\n",
+        "\n",
+        "When you try to access a key in a dictionary that does not exist, Python raises a `KeyError`. You can handle this using a `try...except KeyError` block."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "47c95d1b",
+        "outputId": "fe8ba039-1253-471a-c33f-dd614f982652"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Value for 'apple': 1\n",
+            "Error: Attempted to access a dictionary key that does not exist.\n",
+            "\n",
+            "Program continues after handling the exception.\n"
+          ]
+        }
+      ],
+      "source": [
+        "my_dict = {\"apple\": 1, \"banana\": 2, \"cherry\": 3}\n",
+        "\n",
+        "try:\n",
+        "    # Attempt to access a key that exists\n",
+        "    value1 = my_dict[\"apple\"]\n",
+        "    print(f\"Value for 'apple': {value1}\")\n",
+        "\n",
+        "    # Attempt to access a key that does not exist\n",
+        "    value2 = my_dict[\"grape\"]\n",
+        "    print(f\"Value for 'grape': {value2}\")\n",
+        "\n",
+        "except KeyError:\n",
+        "    # This block is executed if a KeyError occurs in the try block\n",
+        "    print(\"Error: Attempted to access a dictionary key that does not exist.\")\n",
+        "except Exception as e:\n",
+        "    # This is a more general exception handler for other potential errors\n",
+        "    print(f\"An unexpected error occurred: {e}\")\n",
+        "\n",
+        "print(\"\\nProgram continues after handling the exception.\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "a2b7494b"
+      },
+      "source": [
+        "12. Write a program that demonstrates using multiple `except` blocks to handle different types of exceptions.\n",
+        "\n",
+        "You can handle different types of exceptions in Python by using multiple `except` blocks after a `try` block. Python will check each `except` block in order and execute the first one that matches the type of the raised exception.\n",
+        "\n",
+        "Here's a program that demonstrates this by attempting to perform an operation that could result in either a `ValueError` or a `ZeroDivisionError`."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "964c0e05",
+        "outputId": "21fcadd8-2e2b-4124-b521-75c1e11735ec"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Processing input '5':\n",
+            "Result: 2.0\n",
+            "\n",
+            "Processing input 'abc':\n",
+            "Error: Invalid input. Please enter a valid number.\n",
+            "\n",
+            "Processing input '0':\n",
+            "Error: Cannot divide by zero.\n"
+          ]
+        }
+      ],
+      "source": [
+        "def process_input(value):\n",
+        "    try:\n",
+        "        # Attempt to convert the input to an integer\n",
+        "        number = int(value)\n",
+        "        # Attempt to perform a division\n",
+        "        result = 10 / number\n",
+        "        print(f\"Result: {result}\")\n",
+        "    except ValueError:\n",
+        "        # Handle the case where the input cannot be converted to an integer\n",
+        "        print(\"Error: Invalid input. Please enter a valid number.\")\n",
+        "    except ZeroDivisionError:\n",
+        "        # Handle the case where the number is zero\n",
+        "        print(\"Error: Cannot divide by zero.\")\n",
+        "    except Exception as e:\n",
+        "        # Handle any other unexpected exceptions\n",
+        "        print(f\"An unexpected error occurred: {e}\")\n",
+        "\n",
+        "# Example usage with different inputs\n",
+        "print(\"Processing input '5':\")\n",
+        "process_input(\"5\")\n",
+        "\n",
+        "print(\"\\nProcessing input 'abc':\")\n",
+        "process_input(\"abc\")\n",
+        "\n",
+        "print(\"\\nProcessing input '0':\")\n",
+        "process_input(\"0\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "f49269c7"
+      },
+      "source": [
+        "13. How would you check if a file exists before attempting to read it in Python?\n",
+        "\n",
+        "To check if a file exists before attempting to read it in Python, you can use the `os.path.exists()` function. This function returns `True` if the path refers to an existing path, and `False` otherwise.\n",
+        "\n",
+        "Here's how you can use it:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "0d6fb969",
+        "outputId": "3f2f6cba-b45f-465f-bc2d-095b02d2467b"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Dummy file 'my_existing_file.txt' created.\n",
+            "\n",
+            "'my_existing_file.txt' exists. You can proceed to read it.\n",
+            "\n",
+            "'my_non_existent_file.txt' does NOT exist.\n",
+            "\n",
+            "Cleaned up dummy file: my_existing_file.txt\n"
+          ]
+        }
+      ],
+      "source": [
+        "import os\n",
+        "\n",
+        "file_to_check = \"my_existing_file.txt\"\n",
+        "non_existent_file = \"my_non_existent_file.txt\"\n",
+        "\n",
+        "# Create a dummy file for demonstration\n",
+        "try:\n",
+        "    with open(file_to_check, \"w\") as f:\n",
+        "        f.write(\"This file exists.\")\n",
+        "    print(f\"Dummy file '{file_to_check}' created.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy file: {e}\")\n",
+        "\n",
+        "# Check if the existing file exists\n",
+        "if os.path.exists(file_to_check):\n",
+        "    print(f\"\\n'{file_to_check}' exists. You can proceed to read it.\")\n",
+        "    # You would typically open and read the file here\n",
+        "    # try:\n",
+        "    #     with open(file_to_check, \"r\") as f:\n",
+        "    #         content = f.read()\n",
+        "    #         print(\"Content:\", content)\n",
+        "    # except IOError as e:\n",
+        "    #     print(f\"Error reading file: {e}\")\n",
+        "else:\n",
+        "    print(f\"\\n'{file_to_check}' does NOT exist.\")\n",
+        "\n",
+        "# Check if the non-existent file exists\n",
+        "if os.path.exists(non_existent_file):\n",
+        "    print(f\"\\n'{non_existent_file}' exists.\")\n",
+        "else:\n",
+        "    print(f\"\\n'{non_existent_file}' does NOT exist.\")\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "if os.path.exists(file_to_check):\n",
+        "    os.remove(file_to_check)\n",
+        "    print(f\"\\nCleaned up dummy file: {file_to_check}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "ef771bff"
+      },
+      "source": [
+        "14. Write a program that uses the logging module to log both information and error messages.\n",
+        "\n",
+        "This program demonstrates how to use the `logging` module to log messages at different severity levels: `INFO` for general information and `ERROR` for errors.\n",
+        "\n",
+        "Here's how it works:\n",
+        "\n",
+        "1.  **Configure Logging:** We configure the `logging` module, typically setting a minimum level to control which messages are processed. In this example, we'll set it to `INFO` so both `INFO` and `ERROR` messages are logged.\n",
+        "2.  **Log Messages:** We use `logging.info()` to log an informational message and `logging.error()` to log an error message."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "0f253a8a",
+        "outputId": "6e20428d-7e9c-4932-95dc-e2910604cb64"
+      },
+      "outputs": [
+        {
+          "name": "stderr",
+          "output_type": "stream",
+          "text": [
+            "ERROR:root:An error occurred: Division by zero.\n"
+          ]
+        },
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Logging messages at different levels:\n",
+            "\n",
+            "Logging complete.\n"
+          ]
+        }
+      ],
+      "source": [
+        "import logging\n",
+        "import os\n",
+        "\n",
+        "# Configure logging to output to the console\n",
+        "# Set the level to INFO to see both INFO and ERROR messages\n",
+        "logging.basicConfig(level=logging.INFO,\n",
+        "                    format='%(asctime)s - %(levelname)s - %(message)s')\n",
+        "\n",
+        "print(\"Logging messages at different levels:\")\n",
+        "\n",
+        "# Log an informational message\n",
+        "logging.info(\"This is an informational message indicating a successful operation.\")\n",
+        "\n",
+        "# Log an error message (e.g., simulating an error)\n",
+        "try:\n",
+        "    result = 10 / 0\n",
+        "except ZeroDivisionError:\n",
+        "    logging.error(\"An error occurred: Division by zero.\")\n",
+        "\n",
+        "print(\"\\nLogging complete.\")\n",
+        "\n",
+        "# You can optionally configure logging to a file as well\n",
+        "# log_filename = \"app_info_error.log\"\n",
+        "# logging.basicConfig(filename=log_filename, level=logging.INFO,\n",
+        "#                     format='%(asctime)s - %(levelname)s - %(message)s')\n",
+        "# logging.info(\"This is an informational message for the file.\")\n",
+        "# try:\n",
+        "#     result = 10 / 0\n",
+        "# except ZeroDivisionError:\n",
+        "#     logging.error(\"An error occurred for the file: Division by zero.\")\n",
+        "#\n",
+        "# print(f\"\\nCheck the log file: {log_filename}\")\n",
+        "#\n",
+        "# # Clean up the log file (if you uncomment the file logging part)\n",
+        "# if os.path.exists(log_filename):\n",
+        "#     os.remove(log_filename)\n",
+        "#     print(f\"Cleaned up log file: {log_filename}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "80eade4c"
+      },
+      "source": [
+        "15. Write a Python program that prints the content of a file and handles the case when the file is empty.\n",
+        "\n",
+        "This program demonstrates how to read the content of a file and check if it is empty before printing."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "background_save": true,
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ebdb415e",
+        "outputId": "58a8634e-64dd-493e-d7f7-16fd244aebf8"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "\n",
+            "Dummy non-empty file 'non_empty_file.txt' created.\n",
+            "\n",
+            "Dummy empty file 'empty_file.txt' created.\n",
+            "Content of 'non_empty_file.txt':\n",
+            "This file has some content.\n",
+            "The file 'empty_file.txt' is empty.\n",
+            "Error: The file 'non_existent_file.txt' was not found.\n",
+            "\n",
+            "Cleaned up dummy file: non_empty_file.txt\n",
+            "Cleaned up dummy file: empty_file.txt\n"
+          ]
+        }
+      ],
+      "source": [
+        "import os\n",
+        "\n",
+        "def read_and_print_file(filename):\n",
+        "    \"\"\"Reads a file and prints its content, handling empty files.\"\"\"\n",
+        "    try:\n",
+        "        with open(filename, 'r') as file:\n",
+        "            content = file.read()\n",
+        "            if content:\n",
+        "                print(f\"Content of '{filename}':\")\n",
+        "                print(content)\n",
+        "            else:\n",
+        "                print(f\"The file '{filename}' is empty.\")\n",
+        "    except FileNotFoundError:\n",
+        "        print(f\"Error: The file '{filename}' was not found.\")\n",
+        "    except IOError as e:\n",
+        "        print(f\"An I/O error occurred while reading '{filename}': {e}\")\n",
+        "\n",
+        "# Create a dummy non-empty file\n",
+        "non_empty_filename = \"non_empty_file.txt\"\n",
+        "try:\n",
+        "    with open(non_empty_filename, \"w\") as f:\n",
+        "        f.write(\"This file has some content.\")\n",
+        "    print(f\"\\nDummy non-empty file '{non_empty_filename}' created.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy non-empty file: {e}\")\n",
+        "\n",
+        "# Create a dummy empty file\n",
+        "empty_filename = \"empty_file.txt\"\n",
+        "try:\n",
+        "    with open(empty_filename, \"w\") as f:\n",
+        "        pass # Create an empty file\n",
+        "    print(f\"\\nDummy empty file '{empty_filename}' created.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy empty file: {e}\")\n",
+        "\n",
+        "# Test the function with the non-empty file\n",
+        "read_and_print_file(non_empty_filename)\n",
+        "\n",
+        "# Test the function with the empty file\n",
+        "read_and_print_file(empty_filename)\n",
+        "\n",
+        "# Test the function with a non-existent file\n",
+        "read_and_print_file(\"non_existent_file.txt\")\n",
+        "\n",
+        "# Clean up the dummy files\n",
+        "if os.path.exists(non_empty_filename):\n",
+        "    os.remove(non_empty_filename)\n",
+        "    print(f\"\\nCleaned up dummy file: {non_empty_filename}\")\n",
+        "\n",
+        "if os.path.exists(empty_filename):\n",
+        "    os.remove(empty_filename)\n",
+        "    print(f\"Cleaned up dummy file: {empty_filename}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "36141759"
+      },
+      "source": [
+        "# Task\n",
+        "Demonstrate how to use memory_profiler for profiling to check the memory usage of a Python function."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "6c5fd1ba"
+      },
+      "source": [
+        "## Install memory profiler\n",
+        "\n",
+        "### Subtask:\n",
+        "Install the necessary library using pip.\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "9a79050a"
+      },
+      "source": [
+        "**Reasoning**:\n",
+        "The subtask requires installing the `memory_profiler` library, which can be done using pip in a separate cell.\n",
+        "\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "bae9880a",
+        "outputId": "563d707d-5854-4d95-8acb-3ed260cd65f5"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Requirement already satisfied: memory-profiler in /usr/local/lib/python3.12/dist-packages (0.61.0)\n",
+            "Requirement already satisfied: psutil in /usr/local/lib/python3.12/dist-packages (from memory-profiler) (5.9.5)\n"
+          ]
+        }
+      ],
+      "source": [
+        "%pip install memory-profiler"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "70906cd5"
+      },
+      "source": [
+        "## Write a function to profile\n",
+        "\n",
+        "### Subtask:\n",
+        "Create a Python function that performs some memory-intensive operations to observe memory usage.\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "554856d8"
+      },
+      "source": [
+        "**Reasoning**:\n",
+        "Define a Python function that performs some memory-intensive operations by creating and manipulating a large list.\n",
+        "\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "9f0a5ad5"
+      },
+      "source": [
+        "17. Write a Python program to create and write a list of numbers to a file one number per line.\n",
+        "\n",
+        "To write a list of numbers to a file with each number on a new line, you can iterate through the list and write each number to the file, followed by a newline character (`\\n`). Using a `with` statement is recommended for proper file handling."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 124
+        },
+        "id": "b4e60359",
+        "outputId": "3d8a0cb3-d522-4962-ba5b-8f706d5a2007"
+      },
+      "outputs": [
+        {
+          "ename": "SyntaxError",
+          "evalue": "invalid syntax (ipython-input-2111824603.py, line 15)",
+          "output_type": "error",
+          "traceback": [
+            "\u001b[0;36m  File \u001b[0;32m\"/tmp/ipython-input-2111824603.py\"\u001b[0;36m, line \u001b[0;32m15\u001b[0m\n\u001b[0;31m    print(f\"An error occurred while writing to the file: {e}\") How would you implemented basic login setup that locks to a file with rational after IM\u001b[0m\n\u001b[0m                                                               ^\u001b[0m\n\u001b[0;31mSyntaxError\u001b[0m\u001b[0;31m:\u001b[0m invalid syntax\n"
+          ]
+        }
+      ],
+      "source": [
+        "import os\n",
+        "\n",
+        "# Create a list of numbers\n",
+        "numbers = [10, 25, 5, 42, 18, 7]\n",
+        "filename = \"numbers_list.txt\"\n",
+        "\n",
+        "# Write the list of numbers to a file\n",
+        "try:\n",
+        "    with open(filename, \"w\") as file:\n",
+        "        for number in numbers:\n",
+        "            file.write(str(number) + \"\\n\") # Convert number to string and add newline\n",
+        "    print(f\"Successfully wrote the list of numbers to '{filename}'.\")\n",
+        "\n",
+        "except IOError as e:\n",
+        "    print(f\"An error occurred while writing to the file: {e}\") How would you implemented basic login setup that locks to a file with rational after IM\n",
+        "\n",
+        "# Optional: Read the file to verify the content\n",
+        "print(f\"\\nContent of '{filename}':\")\n",
+        "try:\n",
+        "    with open(filename, \"r\") as file:\n",
+        "        content = file.read()\n",
+        "        print(content)\n",
+        "except FileNotFoundError:\n",
+        "    print(f\"Error: The file '{filename}' was not found after writing.\")\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "if os.path.exists(filename):\n",
+        "    os.remove(filename)\n",
+        "    print(f\"\\nCleaned up dummy file: {filename}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "644cb544"
+      },
+      "source": [
+        "18. Write a program that handles exceptions using the `try...except` block.\n",
+        "\n",
+        "This program demonstrates how to use a `try...except` block to handle a potential error (in this case, a `ValueError` during integer conversion)."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "ec8af858"
+      },
+      "outputs": [],
+      "source": [
+        "def get_integer_input():\n",
+        "    try:\n",
+        "        # Code that might raise an exception\n",
+        "        user_input = input(\"Enter an integer: \")\n",
+        "        number = int(user_input)\n",
+        "        print(f\"You entered a valid integer: {number}\")\n",
+        "    except ValueError:\n",
+        "        # Code that executes if a ValueError occurs in the try block\n",
+        "        print(\"Invalid input. Please enter an integer.\")\n",
+        "    except Exception as e:\n",
+        "        # A general exception handler for any other unexpected errors\n",
+        "        print(f\"An unexpected error occurred: {e}\")\n",
+        "\n",
+        "# Call the function to test it\n",
+        "get_integer_input()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "c9f8b876"
+      },
+      "source": [
+        "19. Write a program that handles both `IndexError` and `KeyError` using a `try...except` block.\n",
+        "\n",
+        "This program demonstrates how to handle both `IndexError` (often occurs when accessing an invalid index in a list or tuple) and `KeyError` (occurs when accessing a non-existent key in a dictionary) within the same `try...except` structure."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "b145217f"
+      },
+      "outputs": [],
+      "source": [
+        "def access_data(data, key_or_index):\n",
+        "    try:\n",
+        "        # Attempt to access data, which could be a list or dictionary\n",
+        "        value = data[key_or_index]\n",
+        "        print(f\"Successfully accessed data: {value}\")\n",
+        "    except IndexError:\n",
+        "        print(\"Error: Invalid index provided.\")\n",
+        "    except KeyError:\n",
+        "        print(\"Error: Invalid dictionary key provided.\")\n",
+        "    except Exception as e:\n",
+        "        print(f\"An unexpected error occurred: {e}\")\n",
+        "\n",
+        "# Example with a list and invalid index\n",
+        "my_list = [10, 20, 30]\n",
+        "print(\"Accessing list with index 5:\")\n",
+        "access_data(my_list, 5)\n",
+        "\n",
+        "print(\"\\n\" + \"=\"*20 + \"\\n\")\n",
+        "\n",
+        "# Example with a dictionary and invalid key\n",
+        "my_dict = {\"a\": 1, \"b\": 2}\n",
+        "print(\"Accessing dictionary with key 'c':\")\n",
+        "access_data(my_dict, 'c')\n",
+        "\n",
+        "print(\"\\n\" + \"=\"*20 + \"\\n\")\n",
+        "\n",
+        "# Example with a list and valid index\n",
+        "print(\"Accessing list with index 1:\")\n",
+        "access_data(my_list, 1)\n",
+        "\n",
+        "print(\"\\n\" + \"=\"*20 + \"\\n\")\n",
+        "\n",
+        "# Example with a dictionary and valid key\n",
+        "print(\"Accessing dictionary with key 'a':\")\n",
+        "access_data(my_dict, 'a')"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "5f0ab74b"
+      },
+      "source": [
+        "20. How would you open a file and read its contents using a context manager in Python?\n",
+        "\n",
+        "In Python, the recommended way to open and read a file is by using a context manager, which is typically done with the `with` statement. The `with` statement ensures that the file is automatically closed after the block of code is executed, even if errors occur.\n",
+        "\n",
+        "Here's how you open a file and read its contents using a context manager:"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "17da5afe"
+      },
+      "outputs": [],
+      "source": [
+        "# Create a dummy file for demonstration\n",
+        "try:\n",
+        "    with open(\"my_context_manager_example.txt\", \"w\") as f:\n",
+        "        f.write(\"This file is opened\\n\")\n",
+        "        f.write(\"and read using a\\n\")\n",
+        "        f.write(\"context manager.\")\n",
+        "    print(\"Dummy file 'my_context_manager_example.txt' created.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy file: {e}\")\n",
+        "\n",
+        "# Open and read the file using a context manager (with statement)\n",
+        "print(\"\\nReading file using a context manager:\")\n",
+        "try:\n",
+        "    with open(\"my_context_manager_example.txt\", \"r\") as file:\n",
+        "        # The file is automatically closed when exiting the 'with' block\n",
+        "        content = file.read()\n",
+        "        print(\"File content:\")\n",
+        "        print(content)\n",
+        "except FileNotFoundError:\n",
+        "    print(\"Error: The file was not found.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"An I/O error occurred while reading the file: {e}\")\n",
+        "\n",
+        "# After the 'with' block, the file is closed\n",
+        "# Attempting to access the file object outside the block would likely result in an error\n",
+        "# print(file.closed) # This would be True\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "import os\n",
+        "if os.path.exists(\"my_context_manager_example.txt\"):\n",
+        "    os.remove(\"my_context_manager_example.txt\")\n",
+        "    print(\"\\nCleaned up dummy file: my_context_manager_example.txt\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "e54314f9"
+      },
+      "source": [
+        "23. Write a Python program that writes to a lock file when an error occurs during file handling.\n",
+        "\n",
+        "This program attempts to perform a file operation (writing to a file). If an `IOError` occurs during this operation, it catches the exception and writes an error message to a designated \"lock file\" (in this case, `file_error.log`). This can be useful for signaling that an error occurred during a file processing task."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "88523e3e"
+      },
+      "outputs": [],
+      "source": [
+        "import os\n",
+        "\n",
+        "def write_to_file_with_error_handling(filename, content, error_log_file=\"file_error.log\"):\n",
+        "    \"\"\"\n",
+        "    Attempts to write content to a file. If an IOError occurs,\n",
+        "    logs the error to a specified error log file.\n",
+        "    \"\"\"\n",
+        "    try:\n",
+        "        with open(filename, \"w\") as f:\n",
+        "            f.write(content)\n",
+        "        print(f\"Successfully wrote to '{filename}'.\")\n",
+        "    except IOError as e:\n",
+        "        error_message = f\"Error writing to file '{filename}': {e}\"\n",
+        "        print(error_message)\n",
+        "        # Write the error message to the lock file\n",
+        "        try:\n",
+        "            with open(error_log_file, \"a\") as log_f:\n",
+        "                log_f.write(f\"{error_message}\\n\")\n",
+        "            print(f\"Error details written to '{error_log_file}'.\")\n",
+        "        except IOError as log_e:\n",
+        "            print(f\"Error writing to error log file '{error_log_file}': {log_e}\")\n",
+        "    except Exception as e:\n",
+        "        unexpected_error_message = f\"An unexpected error occurred during file handling: {e}\"\n",
+        "        print(unexpected_error_message)\n",
+        "        # Write the unexpected error message to the lock file\n",
+        "        try:\n",
+        "            with open(error_log_file, \"a\") as log_f:\n",
+        "                log_f.write(f\"{unexpected_error_message}\\n\")\n",
+        "            print(f\"Unexpected error details written to '{error_log_file}'.\")\n",
+        "        except IOError as log_e:\n",
+        "            print(f\"Error writing to error log file '{error_log_file}': {log_e}\")\n",
+        "\n",
+        "\n",
+        "# --- Example Usage ---\n",
+        "\n",
+        "# Example 1: Successful file writing\n",
+        "print(\"--- Attempting successful file write ---\")\n",
+        "write_to_file_with_error_handling(\"my_output_file.txt\", \"This is some content.\")\n",
+        "\n",
+        "# Clean up the output file from successful write\n",
+        "if os.path.exists(\"my_output_file.txt\"):\n",
+        "    os.remove(\"my_output_file.txt\")\n",
+        "    print(\"\\nCleaned up my_output_file.txt\")\n",
+        "\n",
+        "\n",
+        "# Example 2: Simulate a file writing error (e.g., invalid path or permissions)\n",
+        "# Note: This simulation might not work in all environments.\n",
+        "# A more reliable simulation would involve setting file permissions.\n",
+        "print(\"\\n--- Attempting file write with simulated error ---\")\n",
+        "# For demonstration, let's try writing to a path that might cause an error\n",
+        "# (e.g., trying to write to a read-only location, or a very long invalid path)\n",
+        "# Replace '/non_existent_directory/restricted_file.txt' with a path\n",
+        "# that is likely to cause an IOError in your environment if needed.\n",
+        "simulated_error_filename = \"/non_existent_directory/restricted_file.txt\"\n",
+        "write_to_file_with_error_handling(simulated_error_filename, \"This should cause an error.\")\n",
+        "\n",
+        "# You can optionally read the error log file to see the message\n",
+        "error_log_file = \"file_error.log\"\n",
+        "print(f\"\\nChecking error log file '{error_log_file}':\")\n",
+        "if os.path.exists(error_log_file):\n",
+        "    try:\n",
+        "        with open(error_log_file, \"r\") as f:\n",
+        "            log_content = f.read()\n",
+        "            print(log_content)\n",
+        "    except FileNotFoundError:\n",
+        "        print(f\"Error log file '{error_log_file}' not found.\")\n",
+        "    except IOError as e:\n",
+        "        print(f\"Error reading error log file: {e}\")\n",
+        "\n",
+        "# Clean up the error log file\n",
+        "if os.path.exists(error_log_file):\n",
+        "    os.remove(error_log_file)\n",
+        "    print(f\"\\nCleaned up error log file: {error_log_file}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "47235c6e"
+      },
+      "source": [
+        "22. How can you check if a file is empty before attempting to read its content?\n",
+        "\n",
+        "This program demonstrates how to read the content of a file and check if it is empty before printing."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "9b03f7ca"
+      },
+      "outputs": [],
+      "source": [
+        "import os\n",
+        "\n",
+        "def read_and_print_file(filename):\n",
+        "    \"\"\"Reads a file and prints its content, handling empty files.\"\"\"\n",
+        "    try:\n",
+        "        with open(filename, 'r') as file:\n",
+        "            content = file.read()\n",
+        "            if content:\n",
+        "                print(f\"Content of '{filename}':\")\n",
+        "                print(content)\n",
+        "            else:\n",
+        "                print(f\"The file '{filename}' is empty.\")\n",
+        "    except FileNotFoundError:\n",
+        "        print(f\"Error: The file '{filename}' was not found.\")\n",
+        "    except IOError as e:\n",
+        "        print(f\"An I/O error occurred while reading '{filename}': {e}\")\n",
+        "\n",
+        "# Create a dummy non-empty file\n",
+        "non_empty_filename = \"non_empty_file.txt\"\n",
+        "try:\n",
+        "    with open(non_empty_filename, \"w\") as f:\n",
+        "        f.write(\"This file has some content.\")\n",
+        "    print(f\"\\nDummy non-empty file '{non_empty_filename}' created.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy non-empty file: {e}\")\n",
+        "\n",
+        "# Create a dummy empty file\n",
+        "empty_filename = \"empty_file.txt\"\n",
+        "try:\n",
+        "    with open(empty_filename, \"w\") as f:\n",
+        "        pass # Create an empty file\n",
+        "    print(f\"\\nDummy empty file '{empty_filename}' created.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy empty file: {e}\")\n",
+        "\n",
+        "# Test the function with the non-empty file\n",
+        "read_and_print_file(non_empty_filename)\n",
+        "\n",
+        "# Test the function with the empty file\n",
+        "read_and_print_file(empty_filename)\n",
+        "\n",
+        "# Test the function with a non-existent file\n",
+        "read_and_print_file(\"non_existent_file.txt\")\n",
+        "\n",
+        "# Clean up the dummy files\n",
+        "if os.path.exists(non_empty_filename):\n",
+        "    os.remove(non_empty_filename)\n",
+        "    print(f\"\\nCleaned up dummy file: {non_empty_filename}\")\n",
+        "\n",
+        "if os.path.exists(empty_filename):\n",
+        "    os.remove(empty_filename)\n",
+        "    print(f\"Cleaned up dummy file: {empty_filename}\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "bd546843"
+      },
+      "source": [
+        "21. Write a Python program that reads a file and prints the number of occurrences of a specific word.\n",
+        "\n",
+        "This program demonstrates how to read the content of a file, specify a word to search for, and count how many times that word appears in the file."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "27b6f176"
+      },
+      "outputs": [],
+      "source": [
+        "import os\n",
+        "import re # Import the regular expression module for more robust word matching\n",
+        "\n",
+        "def count_word_occurrences(filename, word_to_count):\n",
+        "    \"\"\"Reads a file and counts the occurrences of a specific word.\"\"\"\n",
+        "    count = 0\n",
+        "    try:\n",
+        "        with open(filename, 'r') as file:\n",
+        "            content = file.read()\n",
+        "            # Use a regular expression to find whole word matches, ignoring case\n",
+        "            # \\b matches word boundaries\n",
+        "            pattern = r'\\b' + re.escape(word_to_count) + r'\\b'\n",
+        "            matches = re.findall(pattern, content, re.IGNORECASE)\n",
+        "            count = len(matches)\n",
+        "            print(f\"The word '{word_to_count}' appears {count} times in '{filename}'.\")\n",
+        "\n",
+        "    except FileNotFoundError:\n",
+        "        print(f\"Error: The file '{filename}' was not found.\")\n",
+        "    except IOError as e:\n",
+        "        print(f\"An I/O error occurred while reading '{filename}': {e}\")\n",
+        "    return count\n",
+        "\n",
+        "# Create a dummy file for demonstration\n",
+        "file_to_count = \"word_count_example.txt\"\n",
+        "try:\n",
+        "    with open(file_to_count, \"w\") as f:\n",
+        "        f.write(\"This is a test file.\\n\")\n",
+        "        f.write(\"This file contains the word test multiple times.\\n\")\n",
+        "        f.write(\"Test test TEST.\")\n",
+        "    print(f\"Dummy file '{file_to_count}' created.\")\n",
+        "except IOError as e:\n",
+        "    print(f\"Error creating dummy file: {e}\")\n",
+        "\n",
+        "# Specify the word to count\n",
+        "word_to_find = \"test\"\n",
+        "\n",
+        "# Call the function to count word occurrences\n",
+        "count_word_occurrences(file_to_count, word_to_find)\n",
+        "\n",
+        "# Clean up the dummy file\n",
+        "if os.path.exists(file_to_count):\n",
+        "    os.remove(file_to_count)\n",
+        "    print(f\"\\nCleaned up dummy file: {file_to_count}\")"
+      ]
+    }
+  ],
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "display_name": "Python 3",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
